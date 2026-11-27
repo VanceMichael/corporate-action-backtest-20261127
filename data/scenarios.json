@@ -1,0 +1,588 @@
+[
+  {
+    "name": "conversion-and-cash",
+    "initial": {
+      "accounts": [
+        {
+          "id": "fund",
+          "cash": {
+            "USD": "10000000",
+            "EUR": "5000000"
+          },
+          "positions": {
+            "OLD": "200"
+          }
+        }
+      ],
+      "securities": [
+        {
+          "id": "OLD",
+          "currency": "USD",
+          "lot": "1",
+          "settlement_days": 2
+        },
+        {
+          "id": "NEW",
+          "currency": "USD",
+          "lot": "1",
+          "settlement_days": 2
+        },
+        {
+          "id": "EU",
+          "currency": "EUR",
+          "lot": "1",
+          "settlement_days": 2
+        }
+      ],
+      "calendar": [
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26"
+      ],
+      "participation_ppm": "100000",
+      "commission_ppm": "1000",
+      "opening_unsettled": []
+    },
+    "deliveries": [
+      {
+        "delivery_id": "conversion-and-cash-001",
+        "received_at": "2026-10-20T09:00:00Z",
+        "type": "market",
+        "data": {
+          "security": "OLD",
+          "market_at": "2026-10-20T09:00:00Z",
+          "price": "1000",
+          "volume": "10000",
+          "limit_up": "1100",
+          "limit_down": "900"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-002",
+        "received_at": "2026-10-20T09:00:02Z",
+        "type": "signal",
+        "data": {
+          "id": "s1",
+          "known_at": "2026-10-20T09:00:02Z",
+          "target": {
+            "OLD": "500",
+            "EU": "100"
+          }
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-004",
+        "received_at": "2026-10-20T09:00:10Z",
+        "type": "announcement",
+        "data": {
+          "id": "act1",
+          "revision": 1,
+          "published_at": "2026-10-20T09:00:10Z",
+          "security": "OLD",
+          "record_day": "2026-10-20",
+          "effective_day": "2026-10-21",
+          "pay_day": "2026-10-23",
+          "kind": "conversion",
+          "new_security": "NEW",
+          "ratio_numerator": "3",
+          "ratio_denominator": "2",
+          "cash_per_old_share": "20",
+          "fraction_price": "666",
+          "entitlement": "trade-date",
+          "pending_orders": "cancel"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-003",
+        "received_at": "2026-10-20T18:00:02Z",
+        "type": "trade",
+        "data": {
+          "id": "buy1",
+          "security": "OLD",
+          "side": "buy",
+          "quantity": "300",
+          "price": "1000",
+          "trade_day": "2026-10-20",
+          "settle_day": "2026-10-22"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-005",
+        "received_at": "2026-10-21T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-21"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-006",
+        "received_at": "2026-10-21T09:00:00Z",
+        "type": "market",
+        "data": {
+          "security": "NEW",
+          "market_at": "2026-10-21T09:00:00Z",
+          "price": "660",
+          "volume": "10000",
+          "limit_up": "720",
+          "limit_down": "600"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-007",
+        "received_at": "2026-10-21T09:00:02Z",
+        "type": "signal",
+        "data": {
+          "id": "s2",
+          "known_at": "2026-10-21T09:00:02Z",
+          "target": {
+            "NEW": "0",
+            "EU": "100"
+          }
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-008",
+        "received_at": "2026-10-22T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-22"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-009",
+        "received_at": "2026-10-22T18:00:01Z",
+        "type": "settlement",
+        "data": {
+          "trade_id": "buy1",
+          "status": "settled"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-010",
+        "received_at": "2026-10-23T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-23"
+        }
+      },
+      {
+        "delivery_id": "conversion-and-cash-011",
+        "received_at": "2026-10-23T18:00:01Z",
+        "type": "action_payment",
+        "data": {
+          "action_id": "act1",
+          "status": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "later-announcement",
+    "initial": {
+      "accounts": [
+        {
+          "id": "fund",
+          "cash": {
+            "USD": "10000000",
+            "EUR": "5000000"
+          },
+          "positions": {
+            "OLD": "200"
+          }
+        }
+      ],
+      "securities": [
+        {
+          "id": "OLD",
+          "currency": "USD",
+          "lot": "1",
+          "settlement_days": 2
+        },
+        {
+          "id": "NEW",
+          "currency": "USD",
+          "lot": "1",
+          "settlement_days": 2
+        },
+        {
+          "id": "EU",
+          "currency": "EUR",
+          "lot": "1",
+          "settlement_days": 2
+        }
+      ],
+      "calendar": [
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26"
+      ],
+      "participation_ppm": "100000",
+      "commission_ppm": "1000",
+      "opening_unsettled": []
+    },
+    "deliveries": [
+      {
+        "delivery_id": "later-announcement-001",
+        "received_at": "2026-10-20T09:00:00Z",
+        "type": "market",
+        "data": {
+          "security": "OLD",
+          "market_at": "2026-10-20T09:00:00Z",
+          "price": "1000",
+          "volume": "10000",
+          "limit_up": "1100",
+          "limit_down": "900"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-002",
+        "received_at": "2026-10-20T09:00:02Z",
+        "type": "signal",
+        "data": {
+          "id": "s1",
+          "known_at": "2026-10-20T09:00:02Z",
+          "target": {
+            "OLD": "500",
+            "EU": "100"
+          }
+        }
+      },
+      {
+        "delivery_id": "later-announcement-003",
+        "received_at": "2026-10-20T18:00:02Z",
+        "type": "trade",
+        "data": {
+          "id": "buy1",
+          "security": "OLD",
+          "side": "buy",
+          "quantity": "300",
+          "price": "1000",
+          "trade_day": "2026-10-20",
+          "settle_day": "2026-10-22"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-005",
+        "received_at": "2026-10-21T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-21"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-006",
+        "received_at": "2026-10-21T09:00:00Z",
+        "type": "market",
+        "data": {
+          "security": "NEW",
+          "market_at": "2026-10-21T09:00:00Z",
+          "price": "660",
+          "volume": "10000",
+          "limit_up": "720",
+          "limit_down": "600"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-007",
+        "received_at": "2026-10-21T09:00:02Z",
+        "type": "signal",
+        "data": {
+          "id": "s2",
+          "known_at": "2026-10-21T09:00:02Z",
+          "target": {
+            "NEW": "0",
+            "EU": "100"
+          }
+        }
+      },
+      {
+        "delivery_id": "later-announcement-004",
+        "received_at": "2026-10-21T12:00:00Z",
+        "type": "announcement",
+        "data": {
+          "id": "act1",
+          "revision": 1,
+          "published_at": "2026-10-21T12:00:00Z",
+          "security": "OLD",
+          "record_day": "2026-10-20",
+          "effective_day": "2026-10-21",
+          "pay_day": "2026-10-23",
+          "kind": "conversion",
+          "new_security": "NEW",
+          "ratio_numerator": "3",
+          "ratio_denominator": "2",
+          "cash_per_old_share": "20",
+          "fraction_price": "666",
+          "entitlement": "trade-date",
+          "pending_orders": "cancel"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-008",
+        "received_at": "2026-10-22T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-22"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-009",
+        "received_at": "2026-10-22T18:00:01Z",
+        "type": "settlement",
+        "data": {
+          "trade_id": "buy1",
+          "status": "settled"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-010",
+        "received_at": "2026-10-23T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-23"
+        }
+      },
+      {
+        "delivery_id": "later-announcement-011",
+        "received_at": "2026-10-23T18:00:01Z",
+        "type": "action_payment",
+        "data": {
+          "action_id": "act1",
+          "status": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "delist-missing-recovery",
+    "initial": {
+      "accounts": [
+        {
+          "id": "fund",
+          "cash": {
+            "USD": "10000000",
+            "EUR": "5000000"
+          },
+          "positions": {
+            "OLD": "200"
+          }
+        }
+      ],
+      "securities": [
+        {
+          "id": "OLD",
+          "currency": "USD",
+          "lot": "1",
+          "settlement_days": 2
+        },
+        {
+          "id": "NEW",
+          "currency": "USD",
+          "lot": "1",
+          "settlement_days": 2
+        },
+        {
+          "id": "EU",
+          "currency": "EUR",
+          "lot": "1",
+          "settlement_days": 2
+        }
+      ],
+      "calendar": [
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26"
+      ],
+      "participation_ppm": "100000",
+      "commission_ppm": "1000",
+      "opening_unsettled": []
+    },
+    "deliveries": [
+      {
+        "delivery_id": "delist-missing-recovery-001",
+        "received_at": "2026-10-20T09:00:00Z",
+        "type": "market",
+        "data": {
+          "security": "OLD",
+          "market_at": "2026-10-20T09:00:00Z",
+          "price": "1000",
+          "volume": "10000",
+          "limit_up": "1100",
+          "limit_down": "900"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-002",
+        "received_at": "2026-10-20T09:00:02Z",
+        "type": "signal",
+        "data": {
+          "id": "s1",
+          "known_at": "2026-10-20T09:00:02Z",
+          "target": {
+            "OLD": "500",
+            "EU": "100"
+          }
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-004",
+        "received_at": "2026-10-20T09:00:10Z",
+        "type": "announcement",
+        "data": {
+          "id": "act1",
+          "revision": 1,
+          "published_at": "2026-10-20T09:00:10Z",
+          "security": "OLD",
+          "record_day": "2026-10-20",
+          "effective_day": "2026-10-21",
+          "pay_day": "2026-10-23",
+          "kind": "conversion",
+          "new_security": "NEW",
+          "ratio_numerator": "3",
+          "ratio_denominator": "2",
+          "cash_per_old_share": "20",
+          "fraction_price": "666",
+          "entitlement": "trade-date",
+          "pending_orders": "cancel"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-003",
+        "received_at": "2026-10-20T18:00:02Z",
+        "type": "trade",
+        "data": {
+          "id": "buy1",
+          "security": "OLD",
+          "side": "buy",
+          "quantity": "300",
+          "price": "1000",
+          "trade_day": "2026-10-20",
+          "settle_day": "2026-10-22"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-005",
+        "received_at": "2026-10-21T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-21"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-006",
+        "received_at": "2026-10-21T09:00:00Z",
+        "type": "market",
+        "data": {
+          "security": "NEW",
+          "market_at": "2026-10-21T09:00:00Z",
+          "price": "660",
+          "volume": "10000",
+          "limit_up": "720",
+          "limit_down": "600"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-007",
+        "received_at": "2026-10-21T09:00:02Z",
+        "type": "signal",
+        "data": {
+          "id": "s2",
+          "known_at": "2026-10-21T09:00:02Z",
+          "target": {
+            "NEW": "0",
+            "EU": "100"
+          }
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-008",
+        "received_at": "2026-10-22T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-22"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-009",
+        "received_at": "2026-10-22T18:00:01Z",
+        "type": "settlement",
+        "data": {
+          "trade_id": "buy1",
+          "status": "settled"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-010",
+        "received_at": "2026-10-23T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-23"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-012",
+        "received_at": "2026-10-23T12:00:00Z",
+        "type": "announcement",
+        "data": {
+          "id": "del1",
+          "revision": 1,
+          "published_at": "2026-10-23T12:00:00Z",
+          "security": "NEW",
+          "effective_day": "2026-10-26",
+          "kind": "delist"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-011",
+        "received_at": "2026-10-23T18:00:01Z",
+        "type": "action_payment",
+        "data": {
+          "action_id": "act1",
+          "status": "settled"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-013",
+        "received_at": "2026-10-26T00:00:00Z",
+        "type": "day",
+        "data": {
+          "date": "2026-10-26"
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-014",
+        "received_at": "2026-10-26T09:30:00Z",
+        "type": "signal",
+        "data": {
+          "id": "s3",
+          "known_at": "2026-10-26T09:30:00Z",
+          "target": {
+            "NEW": "0",
+            "EU": "1000"
+          }
+        }
+      },
+      {
+        "delivery_id": "delist-missing-recovery-015",
+        "received_at": "2026-10-26T16:00:00Z",
+        "type": "fx",
+        "data": {
+          "base": "EUR",
+          "quote": "USD",
+          "numerator": "110",
+          "denominator": "100",
+          "published_at": "2026-10-26T16:00:00Z"
+        }
+      }
+    ]
+  }
+]
